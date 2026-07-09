@@ -1,0 +1,9 @@
+torch>=2.4
+transformers>=5.0
+accelerate
+numpy
+Pillow
+opencv-python-headless
+PyMuPDF
+# PeroOCR layout analysis engine (not on PyPI at a recent enough version)
+pero-ocr @ git+https://github.com/DCGM/pero-ocr.git

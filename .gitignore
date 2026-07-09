@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+env/
+.venv/
+
+# Model weights are distributed outside git (see models/README.md).
+# They live in this directory on disk but are too large for a plain git repo;
+# use Git LFS or the download instructions in models/README.md.
+models/pero/*.pt
+models/pero/*.pt.cpu
+models/glm-ocr/*.safetensors
+models/glm-ocr/*.bin
+
+# Outputs
+results/*
+!results/.gitkeep
+data/*
+!data/.gitkeep
+
+# SLURM logs
+.slurm/
+slurm-*.out
