@@ -75,6 +75,8 @@ def main():
                     help='Output directory (default: <repo>/results/<input_dir name>)')
     ap.add_argument('--glm-model', default=None,
                     help='GLM model path or HF id (default: bundled models/glm-ocr)')
+    ap.add_argument('--batch-size', type=int, default=16,
+                    help='Number of line crops per GLM generate() call (default 16)')
     ap.add_argument('--overwrite', action='store_true',
                     help='Re-process images that already have a result.json')
     ap.add_argument('--no-crops', action='store_true',
@@ -97,7 +99,7 @@ def main():
 
     print('Loading models...', flush=True)
     segmenter = PeroSegmenter()
-    recognizer = Recognizer(args.glm_model)
+    recognizer = Recognizer(args.glm_model, batch_size=args.batch_size)
 
     processed, skipped, errors = 0, 0, []
     for i, img_path in enumerate(images, 1):
